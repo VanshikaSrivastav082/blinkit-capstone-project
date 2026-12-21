@@ -35,3 +35,34 @@ The baseline relied on a separate 1,701-order case study and named stores S007 a
 - [x] Preserved the two user-supplied replies in the run records rather than inventing alternate outputs.
 - [x] Marked proposed operational targets and experiment details as proposals, not measured findings.
 - [ ] Student has personally reviewed the code, outputs and experiment records before submission.
+
+Local reproducibility verification — 21 December 2026
+I independently downloaded the GitHub repository, extracted the project files and executed the project locally using Python 3.12.7.
+. Environment setup
+
+Python version: 3.12.7
+Dependencies installed successfully using py -m pip install -r requirements.txt.
+
+2. Dataset generation and fingerprint verification
+Executed py generate_data.py successfully.
+
+| Verification check | Expected | Actual | Result |
+|---|---:|---:|---|
+| orders_raw.csv rows | 9,060 | 9,060 | Match |
+| Sum of items | 37,016 | 37,016 | Match |
+| Sum of store_id | 59,229 | 59,229 | Match |
+
+All three fingerprint values matched the expected values documented in the project README.
+
+3. Analysis script execution
+
+| Script | Result |
+|---|---|
+| `py code/part_a.py` | Successfully executed. Results written to `outputs/part_a_results.txt`. |
+| `py code/part_b.py` | Successfully executed. Results and four tables written to `outputs/`. |
+| `py code/part_c.py` | Successfully executed. Regression, residual and results files written to `outputs/`. |
+
+4. Verification conclusion
+
+I independently reproduced the expected dataset fingerprint and successfully executed the data generator and all three analysis scripts in a local Python 3.12.7 environment.
+This confirms local execution and fingerprint consistency. It does not independently establish the correctness of every analytical assumption or the real-world validity of the synthetic findings.
